@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokéAPI - Пошук покемонів</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <h1>Покемони - PokéAPI</h1>
+      <p class="subtitle">Пошук за першою сотнею покемонів (наприклад: <strong>pika</strong>, <strong>char</strong>, <strong>bulba</strong>)</p>
+    </header>
+
+    <main>
+      <form id="search-form" class="search-form">
+        <label for="q" class="visually-hidden">Пошук покемона</label>
+        <input
+          id="q"
+          name="q"
+          type="text"
+          placeholder="Введіть частину імені (напр. pika)..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" id="search-btn">Знайти</button>
+      </form>
+
+      <div id="status-bar" class="status-bar" aria-live="polite">
+        <p id="status"></p>
+        <button type="button" id="retry-btn" class="retry-btn" hidden>Ще раз</button>
+      </div>
+
+      <section aria-labelledby="results-heading">
+        <h2 id="results-heading" class="section-title">Результати пошуку</h2>
+        <div id="results" class="cards-grid"></div>
+      </section>
+
+      <hr class="divider" />
+
+      <section aria-labelledby="saved-heading">
+        <h2 id="saved-heading" class="section-title">Улюблене (<span id="saved-count">0</span>)</h2>
+        <div id="saved" class="cards-grid"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
